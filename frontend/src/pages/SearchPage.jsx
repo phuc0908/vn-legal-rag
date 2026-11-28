@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import Icon from '../components/Icon'
 import { sendMessage } from '../services/api'
 import '../styles/SearchPage.css'
 
@@ -61,14 +62,16 @@ export default function SearchPage() {
     <div className="search-page">
       <Header />
 
-      <div className="search-page-body">
+      <main id="main-content" className="search-page-body">
         {/* Search Bar */}
         <div className="search-top-bar">
           <div className="search-top-inner">
             <form className="search-form" onSubmit={handleSearch}>
               <div className="search-wrap">
-                <span className="s-icon">🔍</span>
+                <span className="s-icon"><Icon name="search" size={20} /></span>
+                <label htmlFor="search-query" className="sr-only">Nội dung pháp luật cần tra cứu</label>
                 <input
+                  id="search-query"
                   type="text"
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
@@ -88,7 +91,7 @@ export default function SearchPage() {
             {/* Empty state */}
             {!query && !loading && (
               <div className="empty-state">
-                <div className="empty-icon">⚖️</div>
+                <div className="empty-icon"><Icon name="scales" size={48} /></div>
                 <h3>Tra cứu văn bản pháp luật</h3>
                 <p>Nhập từ khóa, câu hỏi hoặc tên điều luật vào ô tìm kiếm phía trên để bắt đầu.</p>
               </div>
@@ -126,7 +129,7 @@ export default function SearchPage() {
 
                 <div className="result-answer-card">
                   <div className="answer-label">
-                    <span>⚖️</span> Thông tin pháp lý
+                    <Icon name="scales" size={20} /> Thông tin pháp lý
                   </div>
                   <div className="answer-body">
                     <ReactMarkdown>{result.answer}</ReactMarkdown>
@@ -156,10 +159,10 @@ export default function SearchPage() {
 
                 <div className="result-actions">
                   <button className="action-btn primary" onClick={handleAskAI}>
-                    🤖 Hỏi thêm với AI
+                    Hỏi thêm với AI
                   </button>
                   <button className="action-btn" onClick={() => fetchResult(query)}>
-                    🔄 Tìm lại
+                    Tìm lại
                   </button>
                 </div>
               </div>
@@ -183,13 +186,13 @@ export default function SearchPage() {
                   className="sidebar-link"
                   onClick={() => navigate(`/tim-kiem?q=${encodeURIComponent(s)}`)}
                 >
-                  🔎 {s}
+                  <Icon name="search" size={15} /> {s}
                 </button>
               ))}
             </div>
 
             <div className="sidebar-box ai-box">
-              <div className="ai-box-icon">🤖</div>
+              <div className="ai-box-icon"><Icon name="spark" size={32} /></div>
               <h4>Cần giải thích chi tiết?</h4>
               <p>Trợ lý AI có thể phân tích và giải thích điều luật theo ngôn ngữ dễ hiểu</p>
               <button
@@ -201,7 +204,7 @@ export default function SearchPage() {
             </div>
           </aside>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </div>

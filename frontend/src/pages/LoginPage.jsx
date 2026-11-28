@@ -48,17 +48,19 @@ export default function LoginPage() {
   return (
     <div className="auth-page">
       <Header />
-      <div className="auth-container">
+      <main id="main-content" className="auth-container">
         <form className="auth-form" onSubmit={handleSubmit}>
           <h2>Đăng nhập</h2>
           <p className="auth-subtitle">Truy cập để lưu lại lịch sử tư vấn của bạn</p>
           
-          {error && <div className="auth-error">{error}</div>}
+          {error && <div className="auth-error" role="alert">{error}</div>}
           
           <div className="form-group">
-            <label>Tên đăng nhập</label>
+            <label htmlFor="LoginPage-username">Tên đăng nhập</label>
             <input 
               type="text" 
+              id="LoginPage-username"
+              autoComplete="username"
               value={username} 
               onChange={e => setUsername(e.target.value)} 
               required 
@@ -67,9 +69,11 @@ export default function LoginPage() {
           </div>
           
           <div className="form-group">
-            <label>Mật khẩu</label>
+            <label htmlFor="LoginPage-password">Mật khẩu</label>
             <input 
               type="password" 
+              id="LoginPage-password"
+              autoComplete="current-password"
               value={password} 
               onChange={e => setPassword(e.target.value)} 
               required 
@@ -85,7 +89,7 @@ export default function LoginPage() {
             Chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link>
           </div>
         </form>
-      </div>
+      </main>
       <Footer />
     </div>
   )

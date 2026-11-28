@@ -6,6 +6,7 @@ import Sidebar from '../components/Sidebar'
 import { useAuthStore } from '../store/authStore'
 import { useChatStore } from '../store/chatStore'
 import ThemeToggle from '../components/ThemeToggle'
+import Icon from '../components/Icon'
 import '../styles/ChatPage.css'
 
 const PLAN_LABELS = {
@@ -70,7 +71,7 @@ export default function ChatPage() {
       <div className="chat-page auth-guard-page">
         <div className="auth-guard-container">
           <div className="auth-guard-card">
-            <div className="auth-guard-icon">🔒</div>
+            <div className="auth-guard-icon"><Icon name="lock" size={48} /></div>
             <h2>Bạn chưa đăng nhập</h2>
             <p>Để lưu lại lịch sử tư vấn và trải nghiệm đầy đủ các tính năng của Trợ lý AI, vui lòng đăng nhập hoặc đăng ký tài khoản.</p>
             <div className="auth-guard-actions">

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import Icon from '../components/Icon'
 import { getChude, getDemuc, getChuong, getMuc, getDieuList } from '../services/api'
 import { useBrowserStore } from '../store/browserStore'
 import '../styles/LawBrowserPage.css'
@@ -40,13 +41,14 @@ export default function LawBrowserPage() {
 
   const [chudes, setChudes] = useState([])
   const [loadingChude, setLoadingChude] = useState(true)
+  const [chudeError, setChudeError] = useState(false)
   const [loadingDemuc, setLoadingDemuc] = useState(false)
   const [loadingChuong, setLoadingChuong] = useState(false)
   const [loadingMuc, setLoadingMuc] = useState(false)
   const [loadingDieu, setLoadingDieu] = useState(false)
 
   useEffect(() => {
-    getChude().then(setChudes).finally(() => setLoadingChude(false))
+    getChude().then(setChudes).catch(() => setChudeError(true)).finally(() => setLoadingChude(false))
   }, [])
 
   // Auto-select từ URL params
@@ -165,7 +167,7 @@ export default function LawBrowserPage() {
       <div className="browser-hero">
         <div className="browser-hero-inner">
           <div className="browser-breadcrumb">
-            <span>📚</span>
+            <Icon name="book" size={18} />
             <span>Pháp điển</span>
           </div>
           <h1>Tra cứu Pháp điển</h1>
@@ -178,13 +180,15 @@ export default function LawBrowserPage() {
         {/* Column 1: Chủ đề */}
         <div className="browser-col">
           <div className="col-header">
-            <span className="col-icon">📂</span>
+            <Icon name="book" size={18} />
             <span>Chủ đề</span>
             {chudes.length > 0 && <span className="col-count">{chudes.length}</span>}
           </div>
           <div className="col-body">
             {loadingChude ? (
               <div className="col-loading">Đang tải...</div>
+            ) : chudeError ? (
+              <div className="col-empty" role="alert">Chưa thể tải Pháp điển. Vui lòng kiểm tra kết nối máy chủ và thử tải lại trang.</div>
             ) : (
               chudes.map((c) => (
                 <button
@@ -204,7 +208,7 @@ export default function LawBrowserPage() {
         {/* Column 2: Đề mục */}
         <div className="browser-col">
           <div className="col-header">
-            <span className="col-icon">📋</span>
+            <Icon name="file" size={18} />
             <span>Đề mục</span>
             {demucs.length > 0 && <span className="col-count">{demucs.length}</span>}
           </div>
@@ -234,7 +238,7 @@ export default function LawBrowserPage() {
         {/* Column 3: Chương */}
         <div className="browser-col">
           <div className="col-header">
-            <span className="col-icon">📑</span>
+            <Icon name="file" size={18} />
             <span>Chương</span>
             {chuongs.length > 0 && <span className="col-count">{chuongs.length}</span>}
           </div>
@@ -265,7 +269,7 @@ export default function LawBrowserPage() {
         {showMucCol && (
           <div className="browser-col">
             <div className="col-header">
-              <span className="col-icon">🗂️</span>
+              <Icon name="file" size={18} />
               <span>Mục</span>
               {mucs.length > 0 && <span className="col-count">{mucs.length}</span>}
             </div>

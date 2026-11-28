@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import ThemeToggle from './ThemeToggle'
+import Icon from './Icon'
 import '../styles/Header.css'
 
 export default function Header() {
@@ -21,16 +22,17 @@ export default function Header() {
 
   return (
     <header className="site-header">
+      <a className="skip-link" href="#main-content">Chuyển đến nội dung</a>
       <div className="header-inner">
         <Link to="/" className="header-logo">
-          <span className="logo-icon">⚖️</span>
+          <span className="logo-icon"><Icon name="scales" size={27} /></span>
           <div className="logo-text">
             <span className="logo-main">VN Legal RAG</span>
-            <span className="logo-sub">Hệ thống Tư vấn Pháp luật AI</span>
+            <span className="logo-sub">TRI THỨC PHÁP LUẬT VIỆT NAM</span>
           </div>
         </Link>
 
-        <nav className={`header-nav ${menuOpen ? 'open' : ''}`}>
+        <nav id="primary-navigation" aria-label="Điều hướng chính" className={`header-nav ${menuOpen ? 'open' : ''}`}>
           {navLinks.map((link) => {
             const isActive = link.to === '/' 
               ? location.pathname === '/' 
@@ -41,6 +43,7 @@ export default function Header() {
                 key={link.to}
                 to={link.to}
                 className={`nav-link ${isActive ? 'active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
               >
                 {link.label}
@@ -56,7 +59,7 @@ export default function Header() {
             className={`saved-link ${location.pathname.startsWith('/da-luu') ? 'active' : ''}`}
             title="Điều luật đã lưu & lịch sử xem"
           >
-            ★ Đã lưu
+            <Icon name="bookmark" size={16} /><span>Đã lưu</span>
           </Link>
           {isFreeUser && (
             <Link to="/bang-gia" className="upgrade-btn">✦ Nâng cấp</Link>
@@ -84,7 +87,7 @@ export default function Header() {
           )}
         </div>
 
-        <button className="mobile-menu-btn" onClick={() => setMenuOpen(!menuOpen)}>
+        <button className="mobile-menu-btn" aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)} onKeyDown={e => { if (e.key === 'Escape') setMenuOpen(false) }}>
           <span></span>
           <span></span>
           <span></span>

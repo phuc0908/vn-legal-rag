@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import Icon from './Icon'
 import '../styles/Footer.css'
 
 export default function Footer() {
@@ -8,7 +9,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
-            <span>⚖️</span> Pháp Lý Việt Nam
+            <Icon name="scales" size={25} /> VN Legal RAG
           </Link>
           <p>Hệ thống tra cứu pháp luật và tư vấn pháp lý ứng dụng trí tuệ nhân tạo, giúp người dân dễ dàng tiếp cận thông tin pháp luật.</p>
         </div>
@@ -31,7 +32,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>© 2025 Pháp Lý Việt Nam · Đồ án tốt nghiệp · Dữ liệu mang tính tham khảo, không thay thế tư vấn pháp lý chuyên nghiệp</p>
+          <p>© {new Date().getFullYear()} VN Legal RAG · Dữ liệu mang tính tham khảo, không thay thế tư vấn pháp lý chuyên nghiệp.</p>
       </div>
     </footer>
   )

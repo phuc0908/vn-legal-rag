@@ -8,7 +8,8 @@ export default function ThemeToggle({ className = '' }) {
       className={`theme-toggle ${className}`}
       onClick={toggle}
       title={isDark ? 'Chuyển sang sáng' : 'Chuyển sang tối'}
-      aria-label="Toggle theme"
+      aria-label={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+      aria-pressed={isDark}
     >
       {isDark ? (
         // Sun icon

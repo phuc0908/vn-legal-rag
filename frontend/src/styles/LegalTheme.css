@@ -1,0 +1,31 @@
+﻿/* Shared legal identity across the existing application screens. */
+.search-page .search-top-bar { background: var(--bg-surface); border-color: var(--border-color); padding-block: 24px; }
+.search-page .search-wrap { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 6px; height: 54px; }
+.search-page .search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.search-page .search-wrap input { min-width: 0; color: var(--text-primary); font-size: 15px; }
+.search-page .search-wrap button, .search-page .action-btn.primary, .auth-page .auth-submit, .auth-guard-card .login-btn, .saved-page .cta-btn { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.search-page .search-wrap button:hover:not(:disabled), .auth-page .auth-submit:hover:not(:disabled), .search-page .action-btn.primary:hover { background: var(--accent-hover); }
+.search-page .empty-state, .search-page .sidebar-box, .search-page .result-answer-card, .saved-page .saved-empty, .saved-page .saved-card, .auth-page .auth-form { background: var(--bg-surface); border: 1px solid var(--border-color); box-shadow: none; border-radius: 8px; }
+.search-page .empty-state { padding-block: 70px; }
+.search-page .empty-state h3, .search-page .result-header h2 { font-family: var(--font-heading); font-size: 30px; font-weight: 500; color: var(--text-primary); }
+.search-page .empty-state p, .search-page .ai-box p { color: var(--text-secondary); font-size: 14px; }
+.search-page .ai-box { background: var(--bg-active); border-color: var(--border-color); }
+.search-page .sidebar-box h4, .search-page .sidebar-link, .search-page .answer-body, .search-page .source-title { color: var(--text-primary); }
+.search-page .sidebar-link { display: flex; gap: 10px; align-items: center; min-height: 44px; }.search-page .sidebar-link:hover { background: var(--bg-hover); color: var(--accent); }
+.search-page .answer-label { background: var(--bg-active); color: var(--accent); border-color: var(--border-color); display: flex; align-items: center; gap: 8px; }
+.search-page .source-num { background: var(--bg-active); color: var(--accent); }.search-page .source-item { border-color: var(--border-color); }
+.search-page .result-error { background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary); }.search-page .result-error button { background: var(--accent); color: var(--on-accent); }
+.search-page .empty-icon, .search-page .ai-box-icon { color: #a17b3f; }.search-page .s-icon { color: var(--text-secondary); opacity: 1; display: flex; }
+.law-browser-page .browser-hero { background: #142b45; padding-block: 42px; border-bottom: 3px solid #b3945b; }
+.law-browser-page .browser-hero h1 { font-family: var(--font-heading); font-size: 40px; font-weight: 500; }.law-browser-page .browser-hero p { line-height: 1.8; }
+.law-browser-page .browser-col { background: var(--bg-surface); border-color: var(--border-color); border-radius: 6px; }
+.law-browser-page .col-header { background: var(--bg-input); color: var(--text-primary); border-color: var(--border-color); }
+.law-browser-page .col-count { background: var(--bg-active); color: var(--text-secondary); }
+.law-browser-page .tree-item { color: var(--text-primary); }.law-browser-page .tree-item:hover { background: var(--bg-hover); }.law-browser-page .tree-item.active { color: var(--accent); background: var(--bg-active); border-left-color: #a17b3f; }
+.auth-page .auth-container { padding-block: 64px; background: var(--bg-page); }.auth-page .auth-form { border-top: 3px solid #b3945b; padding: 38px; }
+.auth-page .auth-form h2 { color: var(--text-primary); font-family: var(--font-heading); font-size: 36px; font-weight: 500; }.auth-page .auth-subtitle { color: var(--text-secondary); line-height: 1.8; font-size: 13px; }
+.auth-page .form-group label { color: var(--text-primary); font-size: 13px; }.auth-page .form-group input { background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary); border-radius: 5px; min-height: 48px; }.auth-page .form-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }.auth-page .auth-submit { border-radius: 5px; font-size: 14px; }.auth-page .auth-footer { color: var(--text-secondary); }.auth-page .auth-footer a { color: var(--accent); }
+.chat-page .chat-header { border-bottom: 1px solid var(--border-color); }.chat-page .chat-header h1 { font-family: var(--font-heading); font-size: 24px; }.chat-page .menu-btn { min-width: 44px; min-height: 44px; }.chat-page .auth-guard-card { border-top: 3px solid #b3945b; border-radius: 8px; box-shadow: none; }.auth-guard-card .register-btn { color: var(--accent); border-color: var(--accent); }.auth-guard-card h2 { font-family: var(--font-heading); font-weight: 500; font-size: 34px; }.auth-guard-icon { color: #a17b3f; }
+.pricing-page .pricing-header h1, .saved-page .saved-header h1, .profile-page .profile-hero h1 { font-family: var(--font-heading); font-weight: 500; }
+.pricing-page .plan-card { border-radius: 8px; border-color: var(--border-color); box-shadow: none; }.pricing-page .plan-highlight { border-color: #a17b3f; }.pricing-page .plan-btn--buy { background: var(--accent); color: var(--on-accent); }.pricing-page .plan-badge { background: #a17b3f; }.saved-page .tab-btn.active { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 600px) { .search-page .search-content { padding: 22px 18px; }.search-page .search-top-bar { padding-inline: 18px; }.auth-page .auth-form { padding: 28px 22px; }.auth-page .auth-container { padding: 32px 18px; }.law-browser-page .browser-hero h1 { font-size: 34px; } }
