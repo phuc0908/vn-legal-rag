@@ -1,212 +1,69 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { useSearchParams, useNavigate } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
+﻿import React, { useState, useEffect } from 'react'
+import { useSearchParams, useNavigate, Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Icon from '../components/Icon'
-import { sendMessage } from '../services/api'
+import { searchLaw } from '../services/api'
 import '../styles/SearchPage.css'
 
+const SUGGESTIONS = ['Hợp đồng lao động', 'Quyền sử dụng đất', 'Kết hôn', 'Thành lập doanh nghiệp', 'Thừa kế', 'Giao thông']
+const textPreview = text => (text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 export default function SearchPage() {
-  const [searchParams] = useSearchParams()
-  const navigate = useNavigate()
-  const initialQuery = searchParams.get('q') || ''
-
-  const [inputValue, setInputValue] = useState(initialQuery)
-  const [query, setQuery] = useState(initialQuery)
-  const [result, setResult] = useState(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const abortRef = useRef(null)
-
-  useEffect(() => {
-    const q = searchParams.get('q') || ''
-    setInputValue(q)
-    setQuery(q)
-  }, [searchParams])
-
-  useEffect(() => {
-    if (!query.trim()) {
-      setResult(null)
-      return
-    }
-    fetchResult(query)
-  }, [query])
-
-  const fetchResult = async (q) => {
-    setLoading(true)
-    setError(null)
-    setResult(null)
-    try {
-      const data = await sendMessage(q)
-      setResult(data)
-    } catch (err) {
-      setError('Không thể kết nối đến máy chủ. Vui lòng thử lại.')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleSearch = (e) => {
-    e.preventDefault()
-    const q = inputValue.trim()
-    if (!q) return
-    navigate(`/tim-kiem?q=${encodeURIComponent(q)}`)
-  }
-
-  const handleAskAI = () => {
-    navigate(`/tu-van?q=${encodeURIComponent(query)}`)
-  }
-
-  return (
-    <div className="search-page">
-      <Header />
-
-      <main id="main-content" className="search-page-body">
-        {/* Search Bar */}
-        <div className="search-top-bar">
-          <div className="search-top-inner">
-            <form className="search-form" onSubmit={handleSearch}>
-              <div className="search-wrap">
-                <span className="s-icon"><Icon name="search" size={20} /></span>
-                <label htmlFor="search-query" className="sr-only">Nội dung pháp luật cần tra cứu</label>
-                <input
-                  id="search-query"
-                  type="text"
-                  value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
-                  placeholder="Nhập nội dung pháp lý cần tra cứu..."
-                  autoFocus
-                />
-                <button type="submit" disabled={!inputValue.trim()}>
-                  Tìm
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <div className="search-content">
-          <div className="search-main">
-            {/* Empty state */}
-            {!query && !loading && (
-              <div className="empty-state">
-                <div className="empty-icon"><Icon name="scales" size={48} /></div>
-                <h3>Tra cứu văn bản pháp luật</h3>
-                <p>Nhập từ khóa, câu hỏi hoặc tên điều luật vào ô tìm kiếm phía trên để bắt đầu.</p>
-              </div>
-            )}
-
-            {/* Loading */}
-            {loading && (
-              <div className="result-loading">
-                <div className="loading-spinner" />
-                <p>Đang tìm kiếm trong cơ sở dữ liệu pháp luật...</p>
-              </div>
-            )}
-
-            {/* Error */}
-            {error && !loading && (
-              <div className="result-error">
-                <span>⚠️</span>
-                <p>{error}</p>
-                <button onClick={() => fetchResult(query)}>Thử lại</button>
-              </div>
-            )}
-
-            {/* Result */}
-            {result && !loading && (
-              <div className="result-wrap">
-                <div className="result-header">
-                  <h2>Kết quả tra cứu</h2>
-                  <span className="result-query">"{query}"</span>
-                  {result.processing_time && (
-                    <span className="result-meta">
-                      {(result.processing_time * 1000).toFixed(0)}ms · {result.model_used || 'AI'}
-                    </span>
-                  )}
-                </div>
-
-                <div className="result-answer-card">
-                  <div className="answer-label">
-                    <Icon name="scales" size={20} /> Thông tin pháp lý
-                  </div>
-                  <div className="answer-body">
-                    <ReactMarkdown>{result.answer}</ReactMarkdown>
-                  </div>
-
-                  {result.sources && result.sources.length > 0 && (
-                    <div className="answer-sources">
-                      <h4>Nguồn văn bản tham khảo</h4>
-                      <div className="sources-list">
-                        {result.sources.map((src, idx) => (
-                          <div key={idx} className="source-item">
-                            <span className="source-num">{idx + 1}</span>
-                            <div className="source-info">
-                              <span className="source-title">{src.title || src.source || `Văn bản ${idx + 1}`}</span>
-                              {src.score !== undefined && (
-                                <span className="source-score">
-                                  Độ liên quan: {Math.round(src.score * 100)}%
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="result-actions">
-                  <button className="action-btn primary" onClick={handleAskAI}>
-                    Hỏi thêm với AI
-                  </button>
-                  <button className="action-btn" onClick={() => fetchResult(query)}>
-                    Tìm lại
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Sidebar suggestions */}
-          <aside className="search-sidebar">
-            <div className="sidebar-box">
-              <h4>Tìm kiếm liên quan</h4>
-              {[
-                'Tội trộm cắp tài sản',
-                'Hợp đồng lao động',
-                'Quyền sử dụng đất',
-                'Ly hôn và tài sản',
-                'Thành lập doanh nghiệp',
-                'Vi phạm giao thông',
-              ].map((s) => (
-                <button
-                  key={s}
-                  className="sidebar-link"
-                  onClick={() => navigate(`/tim-kiem?q=${encodeURIComponent(s)}`)}
-                >
-                  <Icon name="search" size={15} /> {s}
-                </button>
-              ))}
-            </div>
-
-            <div className="sidebar-box ai-box">
-              <div className="ai-box-icon"><Icon name="spark" size={32} /></div>
-              <h4>Cần giải thích chi tiết?</h4>
-              <p>Trợ lý AI có thể phân tích và giải thích điều luật theo ngôn ngữ dễ hiểu</p>
-              <button
-                className="action-btn primary full-width"
-                onClick={() => navigate('/tu-van')}
-              >
-                Tư vấn AI ngay
-              </button>
-            </div>
-          </aside>
-        </div>
-      </main>
-
-      <Footer />
+ const [params] = useSearchParams()
+ const navigate = useNavigate()
+ const query = params.get('q') || ''
+ const page = Math.max(1, Number.parseInt(params.get('page'), 10) || 1)
+ const [input, setInput] = useState(query)
+ const [result, setResult] = useState(null)
+ const [loading, setLoading] = useState(false)
+ const [error, setError] = useState('')
+ const [retry, setRetry] = useState(0)
+ useEffect(() => { setInput(query) }, [query])
+ useEffect(() => {
+  const controller = new AbortController()
+  setResult(null)
+  setError('')
+  if (!query.trim()) { setLoading(false); return () => controller.abort() }
+  setLoading(true)
+  searchLaw(query, page, 20, controller.signal)
+   .then(data => { if (!controller.signal.aborted) setResult(data) })
+   .catch(() => { if (!controller.signal.aborted) setError('Chưa thể kết nối kho Pháp điển. Vui lòng thử lại.') })
+   .finally(() => { if (!controller.signal.aborted) setLoading(false) })
+  return () => controller.abort()
+ }, [query, page, retry])
+ const search = (q, nextPage = 1) => navigate(`/tim-kiem?q=${encodeURIComponent(q)}${nextPage > 1 ? `&page=${nextPage}` : ''}`)
+ const submit = e => { e.preventDefault(); if (input.trim()) search(input.trim()) }
+ return <div className="search-page">
+  <Header />
+  <main id="main-content" className="search-page-body">
+   <div className="search-top-bar"><div className="search-top-inner">
+    <form className="search-form" onSubmit={submit} role="search">
+     <div className="search-wrap"><span className="s-icon"><Icon name="search" size={20} /></span><label htmlFor="search-query" className="sr-only">Từ khóa tra cứu Pháp điển</label><input id="search-query" value={input} onChange={e => setInput(e.target.value)} placeholder="Nhập từ khóa hoặc tên điều luật…" /><button disabled={!input.trim()}>Tìm kiếm</button></div>
+    </form>
+    <p className="law-search-note">Tra cứu trực tiếp trong Pháp điển · Không cần đăng nhập hoặc kết nối trợ lý AI</p>
+   </div></div>
+   <div className="search-content">
+    <div className="search-main" aria-busy={loading}>
+     {!query && <div className="empty-state"><div className="empty-icon"><Icon name="scales" size={48} /></div><h3>Tra cứu văn bản pháp luật</h3><p>Nhập từ khóa hoặc tên điều luật để tìm trong kho Pháp điển.</p></div>}
+     {loading && <div className="result-loading" role="status"><div className="loading-spinner" /><p>Đang tìm trong kho Pháp điển…</p></div>}
+     {error && <div className="result-error" role="alert"><p>{error}</p><button onClick={() => setRetry(n => n + 1)}>Thử lại</button></div>}
+     {result && !loading && <div className="result-wrap">
+      <div className="result-header"><h2>Kết quả tra cứu</h2><span className="result-query">“{query}”</span></div>
+      <p className="law-result-count" role="status">{Number(result.total).toLocaleString('vi-VN')} điều luật phù hợp{result.total > 0 && ` · Trang ${result.page}/${result.pages}`}</p>
+      {result.total === 0 && <div className="empty-state"><h3>Chưa tìm thấy điều luật</h3><p>Thử từ khóa ngắn hơn, chẳng hạn “lao động” hoặc “kết hôn”. Bạn cũng có thể duyệt theo chủ đề trong <Link to="/phap-dien">Pháp điển</Link>.</p></div>}
+      <div className="law-result-list">{result.results.map(item => <Link key={item.mapc} to={`/phap-dien/dieu/${encodeURIComponent(item.mapc)}`} className="law-result-card">
+       <span className="law-result-topic">{item.chude_ten}{item.demuc_ten && ` · ${item.demuc_ten}`}</span>
+       <h3>{item.ten}</h3><p>{textPreview(item.noidung_preview)}…</p>
+       <span className="law-result-source">{item.vbqppl}</span><span className="text-link">Đọc điều luật <Icon name="arrow" size={16} /></span>
+      </Link>)}</div>
+      {result.pages > 1 && <nav className="law-pagination" aria-label="Phân trang kết quả"><button disabled={page <= 1} onClick={() => search(query, page - 1)}>Trang trước</button><span>Trang {result.page} / {result.pages}</span><button disabled={page >= result.pages} onClick={() => search(query, page + 1)}>Trang sau</button></nav>}
+     </div>}
     </div>
-  )
+    <aside className="search-sidebar"><div className="sidebar-box"><h4>Từ khóa gợi ý</h4>{SUGGESTIONS.map(q => <button key={q} className="sidebar-link" onClick={() => search(q)}><Icon name="search" size={15} />{q}</button>)}</div>
+     <div className="sidebar-box ai-box"><div className="ai-box-icon"><Icon name="spark" size={32} /></div><h4>Cần giải thích chi tiết?</h4><p>Chuyển sang trợ lý AI để đặt câu hỏi. Tính năng này cần máy chủ AI đang hoạt động.</p><Link className="action-btn primary full-width" to={`/tu-van${query ? `?q=${encodeURIComponent(query)}` : ''}`}>Hỏi trợ lý AI</Link></div>
+    </aside>
+   </div>
+  </main>
+  <Footer />
+ </div>
 }

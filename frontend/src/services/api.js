@@ -2,6 +2,11 @@ import axios from 'axios'
 import { useAuthStore } from '../store/authStore'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api'
+const LAW_API_BASE_URL = import.meta.env.VITE_LAW_API_URL || API_BASE_URL
+
+// Public legal documents remain available independently of the local AI server.
+// This client deliberately never attaches the user's authentication token.
+const lawClient = axios.create({ baseURL: LAW_API_BASE_URL, timeout: 20000 })
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -278,22 +283,22 @@ export const clearHistory = async () => {
 // ... rest of the file
 
 export const getLawStats = async () => {
-  const response = await apiClient.get('/law/stats')
+  const response = await lawClient.get('/law/stats')
   return response.data
 }
 
 export const getChude = async () => {
-  const response = await apiClient.get('/law/chude')
+  const response = await lawClient.get('/law/chude')
   return response.data
 }
 
 export const getDemuc = async (chudeId) => {
-  const response = await apiClient.get('/law/demuc', { params: { chude_id: chudeId } })
+  const response = await lawClient.get('/law/demuc', { params: { chude_id: chudeId } })
   return response.data
 }
 
 export const getChuong = async (demucId) => {
-  const response = await apiClient.get('/law/chuong', { params: { demuc_id: demucId } })
+  const response = await lawClient.get('/law/chuong', { params: { demuc_id: demucId } })
   return response.data
 }
 
@@ -302,22 +307,22 @@ export const getDieuList = async ({ chuongId, demucId, mucId }) => {
   if (chuongId) params.chuong_id = chuongId
   if (demucId) params.demuc_id = demucId
   if (mucId) params.muc_id = mucId
-  const response = await apiClient.get('/law/dieu/list', { params })
+  const response = await lawClient.get('/law/dieu/list', { params })
   return response.data
 }
 
 export const getMuc = async (chuongId) => {
-  const response = await apiClient.get('/law/muc', { params: { chuong_id: chuongId } })
+  const response = await lawClient.get('/law/muc', { params: { chuong_id: chuongId } })
   return response.data
 }
 
 export const getDieuDetail = async (mapc) => {
-  const response = await apiClient.get(`/law/dieu/${encodeURIComponent(mapc)}`)
+  const response = await lawClient.get(`/law/dieu/${encodeURIComponent(mapc)}`)
   return response.data
 }
 
-export const searchLaw = async (q, page = 1, size = 20) => {
-  const response = await apiClient.get('/law/search', { params: { q, page, size } })
+export const searchLaw = async (q, page = 1, size = 20, signal) => {
+  const response = await lawClient.get('/law/search', { params: { q, page, size }, signal })
   return response.data
 }
 
